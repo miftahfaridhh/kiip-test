@@ -1,0 +1,270 @@
+# -*- coding: utf-8 -*-
+"""
+KIIP Study App - Grammar Patterns Data (15 essential patterns)
+Each pattern includes explanations in English and Indonesian, examples, and quiz questions.
+"""
+
+GRAMMAR_PATTERNS = [
+    {
+        "id": 1,
+        "pattern": "N + 입니다 / 입니까?",
+        "name_ko": "명사 + 입니다",
+        "name_en": "Formal Copula (is/am)",
+        "name_id": "Kopula Formal (adalah)",
+        "level": "beginner",
+        "explanation_en": "Attaches to nouns to say 'is/am/are' in formal polite speech. 입니다 for statements, 입니까 for questions.",
+        "explanation_id": "Ditambahkan ke kata benda untuk mengatakan 'adalah' dalam bahasa formal. 입니다 untuk pernyataan, 입니까 untuk pertanyaan.",
+        "formula": "Noun + 입니다 (statement) / 입니까? (question)",
+        "examples": [
+            {"korean": "저는 학생입니다.", "romanization": "jeoneun haksaeng-imnida.", "english": "I am a student.", "indonesian": "Saya adalah seorang mahasiswa."},
+            {"korean": "한국 사람입니까?", "romanization": "hanguk saram-imnikka?", "english": "Are you Korean?", "indonesian": "Apakah Anda orang Korea?"},
+            {"korean": "선생님입니다.", "romanization": "seonsaengnim-imnida.", "english": "I am a teacher.", "indonesian": "Saya adalah guru."},
+            {"korean": "의사입니까?", "romanization": "uisa-imnikka?", "english": "Are you a doctor?", "indonesian": "Apakah Anda dokter?"},
+        ],
+        "quiz": {"question": "Complete: 저는 엔지니어___.", "options": ["입니다", "이에요", "는", "을"], "answer": 0}
+    },
+    {
+        "id": 2,
+        "pattern": "N + 이에요/예요",
+        "name_ko": "명사 + 이에요/예요",
+        "name_en": "Polite Copula (is/am)",
+        "name_id": "Kopula Sopan (adalah)",
+        "level": "beginner",
+        "explanation_en": "Polite but less formal than 입니다. Use 이에요 after consonant, 예요 after vowel.",
+        "explanation_id": "Sopan tapi kurang formal dari 입니다. Pakai 이에요 setelah konsonan, 예요 setelah vokal.",
+        "formula": "Noun ending in consonant + 이에요 / Noun ending in vowel + 예요",
+        "examples": [
+            {"korean": "학생이에요.", "romanization": "haksaeng-ieyo.", "english": "I'm a student.", "indonesian": "Saya mahasiswa."},
+            {"korean": "의사예요.", "romanization": "uisa-yeyo.", "english": "I'm a doctor.", "indonesian": "Saya dokter."},
+            {"korean": "인도네시아 사람이에요.", "romanization": "indonesia saram-ieyo.", "english": "I'm Indonesian.", "indonesian": "Saya orang Indonesia."},
+        ],
+        "quiz": {"question": "의사 ends in vowel. Complete: 저는 의사___.", "options": ["이에요", "예요", "입니다", "은"], "answer": 1}
+    },
+    {
+        "id": 3,
+        "pattern": "이/가",
+        "name_ko": "주격 조사",
+        "name_en": "Subject Marker",
+        "name_id": "Penanda Subjek",
+        "level": "beginner",
+        "explanation_en": "Marks the subject of a sentence. 이 after consonant, 가 after vowel. Emphasizes new information or the subject itself.",
+        "explanation_id": "Menandai subjek kalimat. 이 setelah konsonan, 가 setelah vokal. Menekankan informasi baru.",
+        "formula": "Noun ending in consonant + 이 / Noun ending in vowel + 가",
+        "examples": [
+            {"korean": "날씨가 좋아요.", "romanization": "nalssiga joayo.", "english": "The weather is good.", "indonesian": "Cuacanya bagus."},
+            {"korean": "물이 있어요.", "romanization": "muri isseoyo.", "english": "There is water.", "indonesian": "Ada air."},
+            {"korean": "친구가 왔어요.", "romanization": "chinguga wasseoyo.", "english": "A friend came.", "indonesian": "Teman datang."},
+        ],
+        "quiz": {"question": "물 ends in consonant. Complete: ___이 필요해요.", "options": ["물", "커피", "차", "돈"], "answer": 0}
+    },
+    {
+        "id": 4,
+        "pattern": "은/는",
+        "name_ko": "보조사 (주제)",
+        "name_en": "Topic Marker",
+        "name_id": "Penanda Topik",
+        "level": "beginner",
+        "explanation_en": "Marks the topic of a sentence. 은 after consonant, 는 after vowel. Sets context or contrasts.",
+        "explanation_id": "Menandai topik kalimat. 은 setelah konsonan, 는 setelah vokal. Mengatur konteks atau kontras.",
+        "formula": "Noun ending in consonant + 은 / Noun ending in vowel + 는",
+        "examples": [
+            {"korean": "저는 학생이에요.", "romanization": "jeoneun haksaeng-ieyo.", "english": "I am a student (as for me...).", "indonesian": "Saya (kalau saya) adalah mahasiswa."},
+            {"korean": "한국은 좋아요.", "romanization": "hangugeun joayo.", "english": "Korea is nice.", "indonesian": "Korea itu bagus."},
+            {"korean": "이름은 뭐예요?", "romanization": "ireumeun mwoyeyo?", "english": "What is your name?", "indonesian": "Nama Anda siapa?"},
+        ],
+        "quiz": {"question": "저 ends in vowel. Complete: 저___ 엔지니어예요.", "options": ["은", "는", "이", "가"], "answer": 1}
+    },
+    {
+        "id": 5,
+        "pattern": "을/를",
+        "name_ko": "목적격 조사",
+        "name_en": "Object Marker",
+        "name_id": "Penanda Objek",
+        "level": "beginner",
+        "explanation_en": "Marks the object of a verb. 을 after consonant, 를 after vowel.",
+        "explanation_id": "Menandai objek kata kerja. 을 setelah konsonan, 를 setelah vokal.",
+        "formula": "Noun ending in consonant + 을 / Noun ending in vowel + 를",
+        "examples": [
+            {"korean": "밥을 먹어요.", "romanization": "babeul meogeoyo.", "english": "I eat rice.", "indonesian": "Saya makan nasi."},
+            {"korean": "커피를 마셔요.", "romanization": "keopireul masyeoyo.", "english": "I drink coffee.", "indonesian": "Saya minum kopi."},
+            {"korean": "한국어를 공부해요.", "romanization": "hangugeoreul gongbuhaeyo.", "english": "I study Korean.", "indonesian": "Saya belajar bahasa Korea."},
+        ],
+        "quiz": {"question": "한국어 ends in vowel. Complete: 한국어___ 공부해요.", "options": ["을", "를", "은", "는"], "answer": 1}
+    },
+    {
+        "id": 6,
+        "pattern": "에",
+        "name_ko": "장소/시간 조사",
+        "name_en": "Location/Time Particle",
+        "name_id": "Partikel Lokasi/Waktu",
+        "level": "beginner",
+        "explanation_en": "Indicates location (at/in/to) or time (at/on). Used with verbs of existence (있다/없다) and directional verbs (가다/오다).",
+        "explanation_id": "Menunjukkan lokasi (di/ke) atau waktu (pada). Digunakan dengan kata kerja keberadaan dan arah.",
+        "formula": "Place/Time + 에",
+        "examples": [
+            {"korean": "학교에 가요.", "romanization": "hakgyoe gayo.", "english": "I go to school.", "indonesian": "Saya pergi ke sekolah."},
+            {"korean": "집에 있어요.", "romanization": "jibe isseoyo.", "english": "I'm at home.", "indonesian": "Saya ada di rumah."},
+            {"korean": "세 시에 만나요.", "romanization": "se sie mannayo.", "english": "Let's meet at 3 o'clock.", "indonesian": "Bertemu jam 3."},
+            {"korean": "한국에 살아요.", "romanization": "hanguge sarayo.", "english": "I live in Korea.", "indonesian": "Saya tinggal di Korea."},
+        ],
+        "quiz": {"question": "Complete: 학교___ 가요.", "options": ["에서", "에", "을", "는"], "answer": 1}
+    },
+    {
+        "id": 7,
+        "pattern": "에서",
+        "name_ko": "행동 장소 조사",
+        "name_en": "Action Location Particle",
+        "name_id": "Partikel Lokasi Aksi",
+        "level": "beginner",
+        "explanation_en": "Indicates where an ACTION takes place (at/in). Different from 에 which indicates existence or direction.",
+        "explanation_id": "Menunjukkan di mana sebuah AKSI terjadi. Berbeda dari 에 yang menunjukkan keberadaan atau arah.",
+        "formula": "Place + 에서 + Action verb",
+        "examples": [
+            {"korean": "회사에서 일해요.", "romanization": "hoesaeseo ilhaeyo.", "english": "I work at the company.", "indonesian": "Saya bekerja di perusahaan."},
+            {"korean": "식당에서 먹어요.", "romanization": "sikdangeseo meogeoyo.", "english": "I eat at the restaurant.", "indonesian": "Saya makan di restoran."},
+            {"korean": "도서관에서 공부해요.", "romanization": "doseogwaneseo gongbuhaeyo.", "english": "I study at the library.", "indonesian": "Saya belajar di perpustakaan."},
+        ],
+        "quiz": {"question": "Complete: 식당___ 밥을 먹어요.", "options": ["에", "에서", "을", "는"], "answer": 1}
+    },
+    {
+        "id": 8,
+        "pattern": "에서...까지",
+        "name_ko": "~에서 ~까지",
+        "name_en": "From...To",
+        "name_id": "Dari...Sampai",
+        "level": "beginner",
+        "explanation_en": "에서 marks the starting point (from), 까지 marks the ending point (to/until). Works for both place and time.",
+        "explanation_id": "에서 menandai titik awal (dari), 까지 menandai titik akhir (sampai). Bisa untuk tempat dan waktu.",
+        "formula": "Starting point + 에서 + Ending point + 까지",
+        "examples": [
+            {"korean": "집에서 회사까지 한 시간 걸려요.", "romanization": "jibeseo hoesakkaji han sigan geollyeoyo.", "english": "It takes one hour from home to the office.", "indonesian": "Dari rumah ke kantor satu jam."},
+            {"korean": "월요일에서 금요일까지 일해요.", "romanization": "woryorileseo geumyoilkkaji ilhaeyo.", "english": "I work from Monday to Friday.", "indonesian": "Saya bekerja dari Senin sampai Jumat."},
+            {"korean": "서울에서 부산까지 KTX로 가요.", "romanization": "seouleseo busankkaji KTXro gayo.", "english": "I go from Seoul to Busan by KTX.", "indonesian": "Dari Seoul ke Busan naik KTX."},
+        ],
+        "quiz": {"question": "Complete: 병점___ 수원___ 30분 걸려요.", "options": ["에서...까지", "에...에서", "부터...에서", "까지...에서"], "answer": 0}
+    },
+    {
+        "id": 9,
+        "pattern": "V + -아/어요",
+        "name_ko": "현재 시제 (해요체)",
+        "name_en": "Present Tense (Polite)",
+        "name_id": "Kini (Sopan)",
+        "level": "beginner",
+        "explanation_en": "The basic polite present tense. If the last vowel of the stem is ㅏ or ㅗ, add -아요. Otherwise, add -어요. 하다 becomes 해요.",
+        "explanation_id": "Bentuk sopan waktu sekarang. Jika vokal terakhir dari batang kata ㅏ atau ㅗ, tambah -아요. Lainnya, tambah -어요. 하다 jadi 해요.",
+        "formula": "Stem (ㅏ/ㅗ) + 아요 / Stem (other) + 어요 / 하다 -> 해요",
+        "examples": [
+            {"korean": "가다 → 가요 (가+아요)", "romanization": "gada -> gayo", "english": "go -> (I) go", "indonesian": "pergi -> (saya) pergi"},
+            {"korean": "먹다 → 먹어요 (먹+어요)", "romanization": "meokda -> meogeoyo", "english": "eat -> (I) eat", "indonesian": "makan -> (saya) makan"},
+            {"korean": "공부하다 → 공부해요", "romanization": "gongbuhada -> gongbuhaeyo", "english": "study -> (I) study", "indonesian": "belajar -> (saya) belajar"},
+            {"korean": "오다 → 와요 (오+아요)", "romanization": "oda -> wayo", "english": "come -> (I) come", "indonesian": "datang -> (saya) datang"},
+            {"korean": "읽다 → 읽어요 (읽+어요)", "romanization": "ikda -> ilgeoyo", "english": "read -> (I) read", "indonesian": "membaca -> (saya) membaca"},
+        ],
+        "quiz": {"question": "먹다: last vowel is ㅓ (not ㅏ/ㅗ). Present tense?", "options": ["먹아요", "먹어요", "먹해요", "먹요"], "answer": 1}
+    },
+    {
+        "id": 10,
+        "pattern": "V + -았/었어요",
+        "name_ko": "과거 시제",
+        "name_en": "Past Tense (Polite)",
+        "name_id": "Lampau (Sopan)",
+        "level": "beginner",
+        "explanation_en": "Past tense. Same vowel rule as present: ㅏ/ㅗ -> -았어요, others -> -었어요, 하다 -> 했어요.",
+        "explanation_id": "Bentuk lampau. Aturan vokal sama: ㅏ/ㅗ -> -았어요, lainnya -> -었어요, 하다 -> 했어요.",
+        "formula": "Stem (ㅏ/ㅗ) + 았어요 / Stem (other) + 었어요 / 하다 -> 했어요",
+        "examples": [
+            {"korean": "가다 → 갔어요", "romanization": "gada -> gasseoyo", "english": "went", "indonesian": "pergi (lampau)"},
+            {"korean": "먹다 → 먹었어요", "romanization": "meokda -> meogeosseoyo", "english": "ate", "indonesian": "makan (lampau)"},
+            {"korean": "공부하다 → 공부했어요", "romanization": "gongbuhada -> gongbuhaesseoyo", "english": "studied", "indonesian": "belajar (lampau)"},
+            {"korean": "보다 → 봤어요", "romanization": "boda -> bwasseoyo", "english": "saw", "indonesian": "melihat (lampau)"},
+        ],
+        "quiz": {"question": "하다 past tense?", "options": ["하았어요", "했어요", "하었어요", "핬어요"], "answer": 1}
+    },
+    {
+        "id": 11,
+        "pattern": "안 + V",
+        "name_ko": "부정문 (안)",
+        "name_en": "Negation (not)",
+        "name_id": "Negasi (tidak)",
+        "level": "beginner",
+        "explanation_en": "Put 안 before the verb to negate. For N+하다 verbs, put 안 between: N + 안 + 하다.",
+        "explanation_id": "Taruh 안 sebelum kata kerja untuk menegasi. Untuk kata kerja N+하다, taruh 안 di antara: N + 안 + 하다.",
+        "formula": "안 + Verb / N + 안 + 하다",
+        "examples": [
+            {"korean": "안 먹어요.", "romanization": "an meogeoyo.", "english": "I don't eat.", "indonesian": "Saya tidak makan."},
+            {"korean": "안 가요.", "romanization": "an gayo.", "english": "I don't go.", "indonesian": "Saya tidak pergi."},
+            {"korean": "공부 안 해요.", "romanization": "gongbu an haeyo.", "english": "I don't study.", "indonesian": "Saya tidak belajar."},
+        ],
+        "quiz": {"question": "How to say 'I don't study'?", "options": ["안 공부해요", "공부 안 해요", "공부 없어요", "공부 아니에요"], "answer": 1}
+    },
+    {
+        "id": 12,
+        "pattern": "못 + V",
+        "name_ko": "불능 (못)",
+        "name_en": "Cannot/Inability",
+        "name_id": "Tidak Bisa",
+        "level": "beginner",
+        "explanation_en": "Put 못 before verb to express inability (can't). Different from 안 (won't/don't). For N+하다: N + 못 + 하다.",
+        "explanation_id": "Taruh 못 sebelum kata kerja untuk ketidakmampuan (tidak bisa). Beda dari 안 (tidak mau). Untuk N+하다: N + 못 + 하다.",
+        "formula": "못 + Verb / N + 못 + 하다",
+        "examples": [
+            {"korean": "못 가요.", "romanization": "mot gayo.", "english": "I can't go.", "indonesian": "Saya tidak bisa pergi."},
+            {"korean": "한국어를 못 해요.", "romanization": "hangugeoreul mot haeyo.", "english": "I can't speak Korean.", "indonesian": "Saya tidak bisa bahasa Korea."},
+            {"korean": "운전 못 해요.", "romanization": "unjeon mot haeyo.", "english": "I can't drive.", "indonesian": "Saya tidak bisa menyetir."},
+        ],
+        "quiz": {"question": "How to say 'I can't read Korean'?", "options": ["한국어를 안 읽어요", "한국어를 못 읽어요", "한국어를 없어요", "한국어를 아니에요"], "answer": 1}
+    },
+    {
+        "id": 13,
+        "pattern": "V + -고 싶다",
+        "name_ko": "희망 표현",
+        "name_en": "Want to (desire)",
+        "name_id": "Ingin",
+        "level": "beginner",
+        "explanation_en": "Add -고 싶다 to a verb stem to express 'want to'. Polite form: -고 싶어요.",
+        "explanation_id": "Tambahkan -고 싶다 ke batang kata kerja untuk mengekspresikan 'ingin'. Bentuk sopan: -고 싶어요.",
+        "formula": "Verb stem + 고 싶어요 (polite)",
+        "examples": [
+            {"korean": "먹고 싶어요.", "romanization": "meokgo sipeoyo.", "english": "I want to eat.", "indonesian": "Saya ingin makan."},
+            {"korean": "한국어를 배우고 싶어요.", "romanization": "hangugeoreul baeugo sipeoyo.", "english": "I want to learn Korean.", "indonesian": "Saya ingin belajar bahasa Korea."},
+            {"korean": "집에 가고 싶어요.", "romanization": "jibe gago sipeoyo.", "english": "I want to go home.", "indonesian": "Saya ingin pulang ke rumah."},
+        ],
+        "quiz": {"question": "How to say 'I want to eat'?", "options": ["먹어 싶어요", "먹고 싶어요", "먹을 싶어요", "먹는 싶어요"], "answer": 1}
+    },
+    {
+        "id": 14,
+        "pattern": "N + 하고/와/과",
+        "name_ko": "접속 조사 (그리고)",
+        "name_en": "And (connecting nouns)",
+        "name_id": "Dan (menghubungkan kata benda)",
+        "level": "beginner",
+        "explanation_en": "하고 is most common in speech. 와 after vowel, 과 after consonant (more formal/written). All mean 'and' or 'with'.",
+        "explanation_id": "하고 paling umum dalam percakapan. 와 setelah vokal, 과 setelah konsonan (lebih formal/tertulis). Semua berarti 'dan' atau 'dengan'.",
+        "formula": "N + 하고 + N (spoken) / N(vowel) + 와 / N(consonant) + 과 (written)",
+        "examples": [
+            {"korean": "밥하고 김치", "romanization": "baphago gimchi", "english": "rice and kimchi", "indonesian": "nasi dan kimchi"},
+            {"korean": "커피와 빵", "romanization": "keopiwa ppang", "english": "coffee and bread", "indonesian": "kopi dan roti"},
+            {"korean": "친구하고 같이 가요.", "romanization": "chinguhago gachi gayo.", "english": "I go together with a friend.", "indonesian": "Saya pergi bersama teman."},
+        ],
+        "quiz": {"question": "Connect '밥' and '김치' in spoken Korean:", "options": ["밥와 김치", "밥과 김치", "밥하고 김치", "밥이 김치"], "answer": 2}
+    },
+    {
+        "id": 15,
+        "pattern": "Numbers + Counters",
+        "name_ko": "수사 + 단위명사",
+        "name_en": "Numbers with Counters",
+        "name_id": "Angka + Satuan",
+        "level": "beginner",
+        "explanation_en": "Korean uses counters (like Indonesian). Native Korean numbers (하나, 둘...) with most counters. Sino-Korean (일, 이...) for dates, money, minutes. Note: 하나->한, 둘->두, 셋->세, 넷->네 before counters.",
+        "explanation_id": "Korea pakai satuan (seperti Indonesia). Angka Korea asli (하나, 둘...) dengan kebanyakan satuan. Sino-Korea (일, 이...) untuk tanggal, uang, menit. Catatan: 하나->한, 둘->두, 셋->세, 넷->네 sebelum satuan.",
+        "formula": "Native Korean number + counter (개, 명, 시, 살) / Sino-Korean number + counter (원, 분, 월, 일, 번)",
+        "examples": [
+            {"korean": "사과 세 개", "romanization": "sagwa se gae", "english": "3 apples", "indonesian": "3 buah apel"},
+            {"korean": "학생 다섯 명", "romanization": "haksaeng daseot myeong", "english": "5 students", "indonesian": "5 orang mahasiswa"},
+            {"korean": "두 시 삼십 분", "romanization": "du si samsip bun", "english": "2:30", "indonesian": "jam 2:30"},
+            {"korean": "만 원", "romanization": "man won", "english": "10,000 won", "indonesian": "10.000 won"},
+            {"korean": "스물네 살", "romanization": "seumulne sal", "english": "24 years old", "indonesian": "24 tahun"},
+        ],
+        "quiz": {"question": "How to say '3 people'?", "options": ["삼 명", "세 명", "셋 명", "서 명"], "answer": 1}
+    },
+]

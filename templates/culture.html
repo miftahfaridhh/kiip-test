@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Culture{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <h2 class="mb-2"><i class="bi bi-globe-asia-australia me-2"></i>Culture & Society / 문화와 사회</h2>
+
+    <div class="alert alert-info mb-4">
+        <i class="bi bi-bullseye me-2"></i>
+        <strong>10 topics = 10 possible points on the test!</strong> Questions 41-50 on the pre-assessment cover these culture and society topics.
+    </div>
+
+    <div class="row g-4">
+        {% for topic in culture_topics %}
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="fs-2 me-2">{{ topic.icon }}</span>
+                        <div>
+                            <h5 class="card-title mb-0">{{ topic.title_ko }}</h5>
+                            <small class="text-primary">{{ topic.title_en }}</small> /
+                            <small class="text-success">{{ topic.title_id }}</small>
+                        </div>
+                    </div>
+
+                    <ul class="list-unstyled mb-3">
+                        {% for fact in topic.facts %}
+                        <li class="mb-2">
+                            <span class="badge bg-dark me-1">{{ fact.korean_term }}</span>
+                            <span class="small">{{ fact.fact_en }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    {% if topic.test_questions %}
+                    <button class="btn btn-sm btn-outline-warning w-100 culture-quiz-toggle" data-topic="{{ topic.id }}">
+                        <i class="bi bi-question-circle me-1"></i>Quiz ({{ topic.test_questions | length }} question{{ 's' if topic.test_questions | length > 1 else '' }})
+                    </button>
+                    <div class="culture-quiz mt-3" id="culture-quiz-{{ topic.id }}" style="display: none;">
+                        {% for q in topic.test_questions %}
+                        <div class="card bg-light mb-2">
+                            <div class="card-body p-3">
+                                <p class="fw-bold mb-1">{{ q.question }}</p>
+                                <p class="text-muted small mb-2">{{ q.question_en }}</p>
+                                <div class="row g-1 cq-group" data-answer="{{ q.answer }}">
+                                    {% for opt in q.options %}
+                                    <div class="col-6">
+                                        <button class="btn btn-sm btn-outline-primary w-100 cq-opt" data-idx="{{ loop.index0 }}">{{ opt }}</button>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                <div class="cq-feedback mt-1"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+    // Toggle quiz visibility
+    document.querySelectorAll('.culture-quiz-toggle').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            const topicId = this.getAttribute('data-topic');
+            const quiz = document.getElementById('culture-quiz-' + topicId);
+            if (quiz.style.display === 'none') {
+                quiz.style.display = '';
+                this.innerHTML = '<i class="bi bi-eye-slash me-1"></i>Hide Quiz';
+            } else {
+                quiz.style.display = 'none';
+                this.innerHTML = '<i class="bi bi-question-circle me-1"></i>Quiz';
+            }
+        });
+    });
+
+    // Quiz option handlers
+    document.querySelectorAll('.cq-group').forEach(function(group) {
+        const answer = parseInt(group.getAttribute('data-answer'));
+        const feedback = group.nextElementSibling;
+
+        group.querySelectorAll('.cq-opt').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const idx = parseInt(this.getAttribute('data-idx'));
+                group.querySelectorAll('.cq-opt').forEach(function(b) {
+                    b.disabled = true;
+                    if (parseInt(b.getAttribute('data-idx')) === answer) {
+                        b.classList.remove('btn-outline-primary');
+                        b.classList.add('btn-success');
+                    }
+                });
+                if (idx === answer) {
+                    feedback.innerHTML = '<small class="text-success"><i class="bi bi-check-circle me-1"></i>Correct!</small>';
+                } else {
+                    this.classList.remove('btn-outline-primary');
+                    this.classList.add('btn-danger');
+                    feedback.innerHTML = '<small class="text-danger"><i class="bi bi-x-circle me-1"></i>Incorrect.</small>';
+                }
+            });
+        });
+    });
+
+    // Track culture progress
+    let answered = 0;
+    const totalQ = document.querySelectorAll('.cq-group').length;
+    document.querySelectorAll('.cq-opt').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            answered++;
+            const pct = Math.round((answered / totalQ) * 100);
+            const prev = parseInt(localStorage.getItem('kiip-progress-culture') || '0');
+            if (pct > prev) localStorage.setItem('kiip-progress-culture', String(pct));
+        }, { once: true });
+    });
+})();
+</script>
+{% endblock %}

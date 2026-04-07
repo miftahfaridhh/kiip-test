@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+{% block title %}Practice Test{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px;">
+
+    {% if test_data is none %}
+    <!-- Test Selection -->
+    <h2 class="mb-4"><i class="bi bi-pencil-square me-2"></i>Practice Tests / 모의시험</h2>
+
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i>
+        Each practice test has <strong>50 questions</strong> mimicking the real 사전평가: 40 Korean language + 10 culture/society. Try to complete in <strong>50 minutes</strong>.
+    </div>
+
+    <div class="row g-4">
+        {% for test in practice_tests %}
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-file-earmark-text display-3 text-primary"></i>
+                    <h4 class="mt-3">{{ test.title }}</h4>
+                    <p class="text-muted">50 questions &middot; ~50 minutes</p>
+                    <a href="/practice/{{ test.id }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-play-fill me-1"></i>Start Test
+                    </a>
+                    <div class="mt-2">
+                        <small class="text-muted" id="test-{{ test.id }}-best">Best score: --</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+    (function() {
+        {% for test in practice_tests %}
+        var s{{ test.id }} = localStorage.getItem('kiip-test-{{ test.id }}-best');
+        if (s{{ test.id }}) document.getElementById('test-{{ test.id }}-best').textContent = 'Best score: ' + s{{ test.id }} + '/50';
+        {% endfor %}
+    })();
+    </script>
+
+    {% else %}
+    <!-- Test Interface -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">{{ test_data.title }}</h4>
+        <div class="d-flex align-items-center gap-3">
+            <span class="badge bg-secondary fs-6" id="test-timer">50:00</span>
+            <button class="btn btn-sm btn-outline-secondary" id="toggle-timer">
+                <i class="bi bi-stopwatch me-1"></i>Timer
+            </button>
+        </div>
+    </div>
+
+    <!-- Question number grid -->
+    <div class="d-flex flex-wrap gap-1 mb-3" id="question-grid">
+        <!-- Filled by JS -->
+    </div>
+
+    <!-- Question display -->
+    <div class="card shadow mb-3" id="question-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between mb-2">
+                <span class="badge bg-secondary" id="q-category">--</span>
+                <span class="fw-bold" id="q-number">Q1 / 50</span>
+            </div>
+            <h5 class="mb-1" id="q-text">--</h5>
+            <p class="text-muted small mb-3" id="q-text-en">--</p>
+            <div class="row g-2" id="q-options">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="d-flex justify-content-between mb-3">
+        <button class="btn btn-outline-secondary" id="q-prev"><i class="bi bi-chevron-left me-1"></i>Previous</button>
+        <button class="btn btn-success" id="q-submit" style="display: none;">
+            <i class="bi bi-check-lg me-1"></i>Submit Test
+        </button>
+        <button class="btn btn-outline-secondary" id="q-next">Next<i class="bi bi-chevron-right ms-1"></i></button>
+    </div>
+
+    <!-- Results (hidden until submit) -->
+    <div id="test-results" style="display: none;"></div>
+
+    <!-- Test data embedded as JSON -->
+    <script id="test-json" type="application/json">{{ test_json | safe }}</script>
+
+    <script>
+    (function() {
+        const testData = JSON.parse(document.getElementById('test-json').textContent);
+        const questions = testData.questions;
+        const totalQ = questions.length;
+        const answers = new Array(totalQ).fill(-1);
+        let currentQ = 0;
+        let submitted = false;
+
+        // Timer
+        let timerRunning = false;
+        let timeLeft = 50 * 60; // 50 minutes in seconds
+        let timerInterval = null;
+        const timerEl = document.getElementById('test-timer');
+
+        function formatTime(s) {
+            const m = Math.floor(s / 60);
+            const sec = s % 60;
+            return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+        }
+
+        document.getElementById('toggle-timer').addEventListener('click', function() {
+            if (submitted) return;
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                this.classList.remove('btn-primary');
+                this.classList.add('btn-outline-secondary');
+            } else {
+                timerRunning = true;
+                this.classList.remove('btn-outline-secondary');
+                this.classList.add('btn-primary');
+                timerInterval = setInterval(function() {
+                    timeLeft--;
+                    timerEl.textContent = formatTime(timeLeft);
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        submitTest();
+                    }
+                }, 1000);
+            }
+        });
+
+        // Question grid
+        const grid = document.getElementById('question-grid');
+        function buildGrid() {
+            grid.innerHTML = '';
+            for (let i = 0; i < totalQ; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-sm ' + (i === currentQ ? 'btn-primary' : (answers[i] >= 0 ? 'btn-success' : 'btn-outline-secondary'));
+                btn.style.width = '36px';
+                btn.style.height = '30px';
+                btn.style.padding = '0';
+                btn.style.fontSize = '0.75rem';
+                btn.textContent = i + 1;
+                btn.addEventListener('click', function() {
+                    if (!submitted) { currentQ = i; showQuestion(); }
+                });
+                grid.appendChild(btn);
+            }
+        }
+
+        // Show question
+        function showQuestion() {
+            const q = questions[currentQ];
+            document.getElementById('q-number').textContent = 'Q' + q.id + ' / ' + totalQ;
+            document.getElementById('q-category').textContent = q.category;
+            document.getElementById('q-text').textContent = q.question;
+            document.getElementById('q-text-en').textContent = q.question_en;
+
+            const optsEl = document.getElementById('q-options');
+            optsEl.innerHTML = '';
+            q.options.forEach(function(opt, idx) {
+                const col = document.createElement('div');
+                col.className = 'col-6';
+                const btn = document.createElement('button');
+                btn.className = 'btn w-100 mb-1 ';
+                if (submitted) {
+                    btn.disabled = true;
+                    if (idx === q.answer) {
+                        btn.className += 'btn-success';
+                    } else if (idx === answers[currentQ] && idx !== q.answer) {
+                        btn.className += 'btn-danger';
+                    } else {
+                        btn.className += 'btn-outline-secondary';
+                    }
+                } else {
+                    btn.className += (answers[currentQ] === idx ? 'btn-primary' : 'btn-outline-secondary');
+                    btn.addEventListener('click', function() {
+                        answers[currentQ] = idx;
+                        showQuestion();
+                        checkAllAnswered();
+                    });
+                }
+                btn.innerHTML = '<span class="badge bg-dark me-1">' + (idx + 1) + '</span> ' + opt;
+                col.appendChild(btn);
+                optsEl.appendChild(col);
+            });
+
+            buildGrid();
+        }
+
+        function checkAllAnswered() {
+            const allAnswered = answers.every(function(a) { return a >= 0; });
+            document.getElementById('q-submit').style.display = allAnswered ? '' : 'none';
+        }
+
+        // Navigation
+        document.getElementById('q-prev').addEventListener('click', function() {
+            if (currentQ > 0 && !submitted) { currentQ--; showQuestion(); }
+        });
+        document.getElementById('q-next').addEventListener('click', function() {
+            if (currentQ < totalQ - 1 && !submitted) { currentQ++; showQuestion(); }
+        });
+
+        // Submit
+        document.getElementById('q-submit').addEventListener('click', function() {
+            if (confirm('Submit your test? You cannot change answers after submission.')) {
+                submitTest();
+            }
+        });
+
+        function submitTest() {
+            submitted = true;
+            if (timerInterval) clearInterval(timerInterval);
+
+            let score = 0;
+            let catScores = {};
+            let wrongs = [];
+
+            questions.forEach(function(q, i) {
+                if (!catScores[q.category]) catScores[q.category] = { total: 0, correct: 0 };
+                catScores[q.category].total++;
+                if (answers[i] === q.answer) {
+                    score++;
+                    catScores[q.category].correct++;
+                } else {
+                    wrongs.push({
+                        id: q.id,
+                        question: q.question,
+                        question_en: q.question_en,
+                        yourAnswer: answers[i] >= 0 ? q.options[answers[i]] : '(unanswered)',
+                        correctAnswer: q.options[q.answer],
+                        category: q.category,
+                    });
+                }
+            });
+
+            // Determine level
+            let level, levelName;
+            if (score >= 45) { level = 4; levelName = 'Level 4 - 중급 2 (Intermediate 2)'; }
+            else if (score >= 35) { level = 3; levelName = 'Level 3 - 중급 1 (Intermediate 1)'; }
+            else if (score >= 20) { level = 2; levelName = 'Level 2 - 초급 2 (Beginner 2)'; }
+            else if (score >= 11) { level = 1; levelName = 'Level 1 - 초급 1 (Beginner 1)'; }
+            else { level = 0; levelName = 'Level 0 - 기초 (Basic)'; }
+
+            const pct = Math.round((score / totalQ) * 100);
+
+            // Save best score
+            const testId = testData.id;
+            const prevBest = parseInt(localStorage.getItem('kiip-test-' + testId + '-best') || '0');
+            if (score > prevBest) localStorage.setItem('kiip-test-' + testId + '-best', String(score));
+            localStorage.setItem('kiip-progress-test' + testId, String(pct));
+
+            // Build results HTML
+            let html = '<div class="card shadow-sm mb-3"><div class="card-body text-center">';
+            html += '<h3>Test Results</h3>';
+            html += '<div class="display-3 fw-bold ' + (score >= 20 ? 'text-success' : 'text-warning') + '">' + score + ' / ' + totalQ + '</div>';
+            html += '<p class="fs-5 mt-2">Predicted Placement: <strong>' + levelName + '</strong></p>';
+            html += '</div></div>';
+
+            // Category breakdown
+            html += '<div class="card shadow-sm mb-3"><div class="card-body"><h5>Breakdown by Category</h5>';
+            html += '<div class="table-responsive"><table class="table table-sm table-bordered text-center">';
+            html += '<thead class="table-dark"><tr><th>Category</th><th>Correct</th><th>Total</th><th>Score</th></tr></thead><tbody>';
+            Object.keys(catScores).forEach(function(cat) {
+                const c = catScores[cat];
+                const p = Math.round((c.correct / c.total) * 100);
+                html += '<tr><td>' + cat + '</td><td>' + c.correct + '</td><td>' + c.total + '</td>';
+                html += '<td><div class="progress" style="height:20px;"><div class="progress-bar ' +
+                    (p >= 70 ? 'bg-success' : p >= 40 ? 'bg-warning' : 'bg-danger') +
+                    '" style="width:' + p + '%;">' + p + '%</div></div></td></tr>';
+            });
+            html += '</tbody></table></div></div></div>';
+
+            // Wrong answers review
+            if (wrongs.length > 0) {
+                html += '<div class="card shadow-sm mb-3"><div class="card-body"><h5>Review Wrong Answers (' + wrongs.length + ')</h5>';
+                html += '<div class="list-group">';
+                wrongs.forEach(function(w) {
+                    html += '<div class="list-group-item">';
+                    html += '<div class="d-flex justify-content-between"><strong>Q' + w.id + '</strong><span class="badge bg-secondary">' + w.category + '</span></div>';
+                    html += '<p class="mb-1">' + w.question + '</p>';
+                    html += '<p class="text-muted small mb-1">' + w.question_en + '</p>';
+                    html += '<span class="text-danger"><i class="bi bi-x-circle me-1"></i>Your answer: ' + w.yourAnswer + '</span><br>';
+                    html += '<span class="text-success"><i class="bi bi-check-circle me-1"></i>Correct: ' + w.correctAnswer + '</span>';
+                    html += '</div>';
+                });
+                html += '</div></div></div>';
+            }
+
+            html += '<div class="text-center"><a href="/practice" class="btn btn-primary"><i class="bi bi-arrow-left me-1"></i>Back to Test Selection</a></div>';
+
+            document.getElementById('test-results').innerHTML = html;
+            document.getElementById('test-results').style.display = '';
+            document.getElementById('question-card').style.display = 'none';
+            document.getElementById('q-prev').style.display = 'none';
+            document.getElementById('q-next').style.display = 'none';
+            document.getElementById('q-submit').style.display = 'none';
+
+            // Show results in question area too
+            showQuestion();
+        }
+
+        // Initialize
+        showQuestion();
+        checkAllAnswered();
+    })();
+    </script>
+
+    {% endif %}
+
+</div>
+{% endblock %}

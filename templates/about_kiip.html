@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}About KIIP{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px;">
+
+    <h2 class="mb-4"><i class="bi bi-info-circle me-2"></i>About KIIP (사회통합프로그램)</h2>
+
+    <!-- What is KIIP -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">What is KIIP?</h5>
+            <p>The <strong>Korea Immigration & Integration Program (KIIP / 사회통합프로그램)</strong> is a free education program run by the Korean Ministry of Justice. It helps immigrants learn the Korean language and understand Korean society and culture.</p>
+            <p class="mb-0">Completing KIIP courses earns points toward permanent residency (F-2-7 visa) and is a prerequisite for naturalization (citizenship). The program is managed through the <strong>Social Integration Information Network (socinet.go.kr)</strong>.</p>
+        </div>
+    </div>
+
+    <!-- Pre-Assessment Format -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Pre-Assessment (사전평가) Format</h5>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between"><span>Total Questions</span><strong>50 questions</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Answer Format</span><strong>4-choice multiple choice</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Time Limit</span><strong>50 minutes</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Test Type</span><strong>Paper-based (OMR sheet)</strong></li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between"><span>Korean Language</span><strong>40 questions</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Culture/Society</span><strong>10 questions</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Passing Score</span><strong>No pass/fail - placement</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Cost</span><strong>Free</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="alert alert-warning mt-3 mb-0">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                <strong>Question Breakdown (Korean Language):</strong> Q1-5 Hangul recognition, Q6-10 Word reading, Q11-20 Vocabulary, Q21-30 Grammar, Q31-35 Sentence comprehension, Q36-40 Dialogue comprehension.
+            </div>
+        </div>
+    </div>
+
+    <!-- Scoring Table -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Score &rarr; Level Placement</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover text-center align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Score</th>
+                            <th>Level</th>
+                            <th>Program Name</th>
+                            <th>Class Hours</th>
+                            <th>Total from Start</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0 - 10</td>
+                            <td><span class="badge bg-secondary">Level 0</span></td>
+                            <td>기초 (Basic Korean)</td>
+                            <td>15 hours</td>
+                            <td>415 hours total</td>
+                        </tr>
+                        <tr>
+                            <td>11 - 19</td>
+                            <td><span class="badge bg-info">Level 1</span></td>
+                            <td>초급 1 (Beginner 1)</td>
+                            <td>100 hours</td>
+                            <td>315 hours remaining</td>
+                        </tr>
+                        <tr>
+                            <td>20 - 34</td>
+                            <td><span class="badge bg-primary">Level 2</span></td>
+                            <td>초급 2 (Beginner 2)</td>
+                            <td>100 hours</td>
+                            <td>215 hours remaining</td>
+                        </tr>
+                        <tr>
+                            <td>35 - 44</td>
+                            <td><span class="badge bg-warning text-dark">Level 3</span></td>
+                            <td>중급 1 (Intermediate 1)</td>
+                            <td>100 hours</td>
+                            <td>115 hours remaining</td>
+                        </tr>
+                        <tr class="table-success">
+                            <td>45 - 50</td>
+                            <td><span class="badge bg-success">Level 4</span></td>
+                            <td>중급 2 (Intermediate 2)</td>
+                            <td>100 hours</td>
+                            <td>15 hours remaining</td>
+                        </tr>
+                        <tr class="table-light">
+                            <td colspan="2">After Level 4</td>
+                            <td>한국사회이해 (Korean Society)</td>
+                            <td>50 hours</td>
+                            <td>Final stage</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- KIIP Path Diagram -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Full KIIP Path</h5>
+            <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 my-3">
+                <span class="badge bg-dark fs-6 p-2">Register at socinet.go.kr</span>
+                <i class="bi bi-arrow-right"></i>
+                <span class="badge bg-danger fs-6 p-2">사전평가 (Pre-Assessment)</span>
+                <i class="bi bi-arrow-right"></i>
+                <span class="badge bg-secondary fs-6 p-2">Level 0-4 Placement</span>
+                <i class="bi bi-arrow-right"></i>
+                <span class="badge bg-primary fs-6 p-2">Korean Language Classes</span>
+                <i class="bi bi-arrow-right"></i>
+                <span class="badge bg-warning text-dark fs-6 p-2">중간평가 (Mid-term Test)</span>
+                <i class="bi bi-arrow-right"></i>
+                <span class="badge bg-info fs-6 p-2">한국사회이해 (Korean Society)</span>
+                <i class="bi bi-arrow-right"></i>
+                <span class="badge bg-success fs-6 p-2">종합평가 (Final Test)</span>
+                <i class="bi bi-arrow-right"></i>
+                <span class="badge bg-success fs-6 p-2">F-5 / Citizenship</span>
+            </div>
+            <p class="text-muted text-center mb-0">Higher pre-assessment score = skip more levels = reach the end faster!</p>
+        </div>
+    </div>
+
+    <!-- F-2-7 Connection -->
+    <div class="card mb-4 shadow-sm border-success">
+        <div class="card-body">
+            <h5 class="card-title text-success"><i class="bi bi-passport me-2"></i>F-2-7 Visa (점수제 거주) Connection</h5>
+            <p>The F-2-7 is a points-based residency visa for E-type visa holders. KIIP completion earns valuable points:</p>
+            <ul>
+                <li><strong>KIIP Level 5 completion (종합평가 pass):</strong> Up to 29 points in the social integration category</li>
+                <li><strong>사전평가 alone:</strong> Does not give F-2-7 points directly, but determines your starting level</li>
+                <li><strong>Strategy:</strong> Higher pre-assessment score &rarr; start at higher level &rarr; complete KIIP faster &rarr; get points sooner</li>
+            </ul>
+            <p class="mb-0">Minimum 80 points total (from income, age, education, Korean ability, social integration, etc.) are needed for F-2-7 approval.</p>
+        </div>
+    </div>
+
+    <!-- Test Day Logistics -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-clipboard-check me-2"></i>Test Day Logistics</h5>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <h6>What to Bring</h6>
+                    <ul>
+                        <li>Passport or Alien Registration Card (ARC / 외국인등록증)</li>
+                        <li>접수증 (Registration receipt / confirmation)</li>
+                        <li>Pen (black or blue ballpoint)</li>
+                        <li>Correction tape (optional)</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h6>Important Notes</h6>
+                    <ul>
+                        <li>Arrive at least 30 minutes early</li>
+                        <li>No phones allowed during the test</li>
+                        <li>No dictionaries or reference materials</li>
+                        <li>Listen carefully to instructions from proctors</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Tips -->
+    <div class="card mb-4 shadow-sm border-primary">
+        <div class="card-body">
+            <h5 class="card-title text-primary"><i class="bi bi-lightbulb me-2"></i>Test Tips</h5>
+            <ol>
+                <li class="mb-2"><strong>Answer every question.</strong> There is no penalty for wrong answers. Never leave a question blank.</li>
+                <li class="mb-2"><strong>Do the easy ones first.</strong> Hangul recognition (Q1-5) and culture (Q41-50) are the easiest points.</li>
+                <li class="mb-2"><strong>Use elimination.</strong> If you don't know the answer, eliminate obviously wrong choices first.</li>
+                <li class="mb-2"><strong>Watch the time.</strong> 50 questions in 50 minutes = 1 minute per question. Don't spend too long on any single question.</li>
+                <li class="mb-2"><strong>Read questions in both Korean and context.</strong> Even if you can't read all the Korean, look for familiar words.</li>
+                <li class="mb-2"><strong>Culture questions are free points.</strong> Memorize the 10 culture topics - they are the easiest to study quickly.</li>
+                <li><strong>Stay calm.</strong> This is a placement test, not pass/fail. Any score places you in a class.</li>
+            </ol>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

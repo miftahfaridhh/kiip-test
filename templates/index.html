@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- Large countdown -->
+    <div class="card bg-primary text-white mb-4 shadow">
+        <div class="card-body text-center py-4">
+            <h5 class="card-title mb-1">KIIP 사전평가 Countdown</h5>
+            <p class="mb-3 opacity-75">April 11, 2026 (Saturday) 13:00 KST</p>
+            <div class="row justify-content-center" id="big-countdown">
+                <div class="col-3 col-md-2">
+                    <div class="display-4 fw-bold" id="cd-days">--</div>
+                    <small>Days</small>
+                </div>
+                <div class="col-3 col-md-2">
+                    <div class="display-4 fw-bold" id="cd-hours">--</div>
+                    <small>Hours</small>
+                </div>
+                <div class="col-3 col-md-2">
+                    <div class="display-4 fw-bold" id="cd-minutes">--</div>
+                    <small>Minutes</small>
+                </div>
+                <div class="col-3 col-md-2">
+                    <div class="display-4 fw-bold" id="cd-seconds">--</div>
+                    <small>Seconds</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <!-- Today's Study -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-calendar-check me-2"></i>Today's Study</h5>
+                    <p class="text-muted mb-2" id="today-date"></p>
+                    <div id="today-study-plan">
+                        <!-- Filled by JS based on schedule -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Day Info -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-warning">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-info-circle me-2 text-warning"></i>Test Day Info</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><i class="bi bi-calendar3 me-2"></i><strong>Date:</strong> April 11, 2026 (Saturday)</li>
+                        <li class="mb-2"><i class="bi bi-clock me-2"></i><strong>Time:</strong> 13:00 (arrive by 12:30)</li>
+                        <li class="mb-2"><i class="bi bi-geo-alt me-2"></i><strong>Location:</strong> Kyonggi University Suwon Campus (경기대학교 수원캠퍼스)</li>
+                        <li class="mb-2"><i class="bi bi-card-checklist me-2"></i><strong>Bring:</strong> Passport or ARC, pen, 접수증</li>
+                        <li><i class="bi bi-file-text me-2"></i><strong>Format:</strong> 50 questions, 4 choices, 50 minutes, paper-based</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Overview -->
+    <h5 class="mb-3"><i class="bi bi-graph-up me-2"></i>Progress Overview</h5>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card text-center shadow-sm">
+                <div class="card-body p-2">
+                    <small class="text-muted">Hangul</small>
+                    <div class="progress mt-1" style="height: 6px;">
+                        <div class="progress-bar bg-success" id="prog-hangul" style="width: 0%"></div>
+                    </div>
+                    <small class="fw-bold" id="prog-hangul-pct">0%</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card text-center shadow-sm">
+                <div class="card-body p-2">
+                    <small class="text-muted">Vocabulary</small>
+                    <div class="progress mt-1" style="height: 6px;">
+                        <div class="progress-bar bg-info" id="prog-vocab" style="width: 0%"></div>
+                    </div>
+                    <small class="fw-bold" id="prog-vocab-pct">0%</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card text-center shadow-sm">
+                <div class="card-body p-2">
+                    <small class="text-muted">Grammar</small>
+                    <div class="progress mt-1" style="height: 6px;">
+                        <div class="progress-bar bg-warning" id="prog-grammar" style="width: 0%"></div>
+                    </div>
+                    <small class="fw-bold" id="prog-grammar-pct">0%</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card text-center shadow-sm">
+                <div class="card-body p-2">
+                    <small class="text-muted">Culture</small>
+                    <div class="progress mt-1" style="height: 6px;">
+                        <div class="progress-bar bg-danger" id="prog-culture" style="width: 0%"></div>
+                    </div>
+                    <small class="fw-bold" id="prog-culture-pct">0%</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card text-center shadow-sm">
+                <div class="card-body p-2">
+                    <small class="text-muted">Test 1</small>
+                    <div class="progress mt-1" style="height: 6px;">
+                        <div class="progress-bar bg-primary" id="prog-test1" style="width: 0%"></div>
+                    </div>
+                    <small class="fw-bold" id="prog-test1-pct">0%</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card text-center shadow-sm">
+                <div class="card-body p-2">
+                    <small class="text-muted">Test 2</small>
+                    <div class="progress mt-1" style="height: 6px;">
+                        <div class="progress-bar bg-secondary" id="prog-test2" style="width: 0%"></div>
+                    </div>
+                    <small class="fw-bold" id="prog-test2-pct">0%</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Start Grid -->
+    <h5 class="mb-3"><i class="bi bi-lightning me-2"></i>Quick Start</h5>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4">
+            <a href="/hangul" class="card text-decoration-none shadow-sm h-100 quick-card">
+                <div class="card-body text-center py-4">
+                    <i class="bi bi-alphabet-uppercase display-4 text-success"></i>
+                    <h6 class="mt-2 mb-0">Hangul / 한글</h6>
+                    <small class="text-muted">Consonants, vowels, batchim</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-4">
+            <a href="/vocabulary" class="card text-decoration-none shadow-sm h-100 quick-card">
+                <div class="card-body text-center py-4">
+                    <i class="bi bi-card-text display-4 text-info"></i>
+                    <h6 class="mt-2 mb-0">Vocabulary / 어휘</h6>
+                    <small class="text-muted">~190 words in 10 categories</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-4">
+            <a href="/grammar" class="card text-decoration-none shadow-sm h-100 quick-card">
+                <div class="card-body text-center py-4">
+                    <i class="bi bi-puzzle display-4 text-warning"></i>
+                    <h6 class="mt-2 mb-0">Grammar / 문법</h6>
+                    <small class="text-muted">15 essential patterns</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-4">
+            <a href="/culture" class="card text-decoration-none shadow-sm h-100 quick-card">
+                <div class="card-body text-center py-4">
+                    <i class="bi bi-globe-asia-australia display-4 text-danger"></i>
+                    <h6 class="mt-2 mb-0">Culture / 문화</h6>
+                    <small class="text-muted">10 topics for 10 questions</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-4">
+            <a href="/practice" class="card text-decoration-none shadow-sm h-100 quick-card">
+                <div class="card-body text-center py-4">
+                    <i class="bi bi-pencil-square display-4 text-primary"></i>
+                    <h6 class="mt-2 mb-0">Practice Test / 모의시험</h6>
+                    <small class="text-muted">2 full 50-question tests</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-4">
+            <a href="/schedule" class="card text-decoration-none shadow-sm h-100 quick-card">
+                <div class="card-body text-center py-4">
+                    <i class="bi bi-calendar-week display-4 text-secondary"></i>
+                    <h6 class="mt-2 mb-0">Schedule / 일정</h6>
+                    <small class="text-muted">Day-by-day study plan</small>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Scoring / Motivation Section -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-trophy me-2"></i>Scoring & Level Placement</h5>
+            <p class="text-muted">Your pre-assessment score determines which KIIP level you enter:</p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover text-center align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Score</th>
+                            <th>Assigned Level</th>
+                            <th>Meaning</th>
+                            <th>Hours Remaining</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0 - 10</td>
+                            <td><span class="badge bg-secondary">Level 0</span></td>
+                            <td>Basic Korean (기초)</td>
+                            <td>415 hours</td>
+                        </tr>
+                        <tr>
+                            <td>11 - 19</td>
+                            <td><span class="badge bg-info">Level 1</span></td>
+                            <td>초급 1 (Beginner 1)</td>
+                            <td>315 hours</td>
+                        </tr>
+                        <tr>
+                            <td>20 - 34</td>
+                            <td><span class="badge bg-primary">Level 2</span></td>
+                            <td>초급 2 (Beginner 2)</td>
+                            <td>215 hours</td>
+                        </tr>
+                        <tr>
+                            <td>35 - 44</td>
+                            <td><span class="badge bg-warning text-dark">Level 3</span></td>
+                            <td>중급 1 (Intermediate 1)</td>
+                            <td>115 hours</td>
+                        </tr>
+                        <tr class="table-success">
+                            <td>45 - 50</td>
+                            <td><span class="badge bg-success">Level 4</span></td>
+                            <td>중급 2 (Intermediate 2)</td>
+                            <td>15 hours</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="alert alert-info mt-3 mb-0">
+                <i class="bi bi-lightbulb me-2"></i>
+                <strong>Target:</strong> Score 20+ to skip Level 1 and save 100 hours. Score 35+ to start at Intermediate!
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+    // Countdown to April 11, 2026 13:00 KST (UTC+9)
+    const testDate = new Date('2026-04-11T04:00:00Z'); // 13:00 KST = 04:00 UTC
+
+    function updateCountdown() {
+        const now = new Date();
+        const diff = testDate - now;
+
+        if (diff <= 0) {
+            document.getElementById('cd-days').textContent = '0';
+            document.getElementById('cd-hours').textContent = '0';
+            document.getElementById('cd-minutes').textContent = '0';
+            document.getElementById('cd-seconds').textContent = '0';
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').textContent = days;
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Today's date
+    const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-US', opts);
+
+    // Study plan based on date
+    const today = new Date();
+    const month = today.getMonth() + 1;
+    const day = today.getDate();
+
+    const schedule = {
+        '4-7':  'Hangul (consonants, vowels, batchim) + Vocabulary categories 1-5',
+        '4-8':  'Vocabulary categories 6-10 + Grammar patterns 1-8',
+        '4-9':  'Grammar patterns 9-15 + Culture topics 1-5',
+        '4-10': 'Culture topics 6-10 + Practice Test 1 & 2 + Review weak areas',
+        '4-11': 'Test day! Quick review, then relax. You got this!',
+    };
+
+    const key = month + '-' + day;
+    const planEl = document.getElementById('today-study-plan');
+    if (schedule[key]) {
+        planEl.innerHTML = '<div class="alert alert-success mb-0"><i class="bi bi-check-circle me-2"></i>' + schedule[key] + '</div>';
+    } else if (month === 4 && day < 7) {
+        planEl.innerHTML = '<div class="alert alert-info mb-0">Study period starts April 7. Explore the app and get familiar!</div>';
+    } else {
+        planEl.innerHTML = '<div class="alert alert-secondary mb-0">No scheduled study for today. Feel free to review any section!</div>';
+    }
+
+    // Load progress from localStorage
+    const sections = ['hangul', 'vocab', 'grammar', 'culture', 'test1', 'test2'];
+    sections.forEach(function(s) {
+        const val = localStorage.getItem('kiip-progress-' + s) || '0';
+        const pct = Math.min(100, Math.max(0, parseInt(val) || 0));
+        const bar = document.getElementById('prog-' + s);
+        const label = document.getElementById('prog-' + s + '-pct');
+        if (bar) bar.style.width = pct + '%';
+        if (label) label.textContent = pct + '%';
+    });
+})();
+</script>
+{% endblock %}

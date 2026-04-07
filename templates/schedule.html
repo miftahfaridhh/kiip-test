@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+{% block title %}Schedule{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 960px;">
+
+    <h2 class="mb-4"><i class="bi bi-calendar-week me-2"></i>Study Schedule / 공부 일정</h2>
+
+    <div class="alert alert-primary">
+        <i class="bi bi-clock-history me-2"></i>
+        5-day intensive study plan: <strong>April 7 (Tue) &ndash; April 11 (Sat, test day)</strong>
+    </div>
+
+    <!-- Timeline -->
+    <div class="position-relative">
+
+        <!-- Day 1: Apr 7 (Tue) -->
+        <div class="card mb-4 shadow-sm schedule-day" data-date="2026-04-07" id="day-4-7">
+            <div class="card-header bg-primary text-white d-flex justify-content-between">
+                <strong>Day 1 &mdash; April 7 (Tuesday)</strong>
+                <span class="badge bg-light text-dark">~4 hours</span>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-sunrise me-2"></i>Morning (2h)</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/hangul" class="text-decoration-none">Hangul consonants (14 basic + 5 double)</a>
+                                <span class="badge bg-success">45 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/hangul" class="text-decoration-none">Hangul vowels (10 basic + 11 compound)</a>
+                                <span class="badge bg-success">45 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/hangul" class="text-decoration-none">Batchim (7 sounds) + Syllable blocks</a>
+                                <span class="badge bg-success">30 min</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-sunset me-2"></i>Afternoon (2h)</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/vocabulary" class="text-decoration-none">Vocabulary: Greetings & Numbers</a>
+                                <span class="badge bg-info">30 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/vocabulary" class="text-decoration-none">Vocabulary: Time, Family, Places</a>
+                                <span class="badge bg-info">45 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/hangul" class="text-decoration-none">Hangul practice quiz</a>
+                                <span class="badge bg-warning text-dark">30 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Review missed items
+                                <span class="badge bg-secondary">15 min</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 2: Apr 8 (Wed) -->
+        <div class="card mb-4 shadow-sm schedule-day" data-date="2026-04-08" id="day-4-8">
+            <div class="card-header bg-info text-white d-flex justify-content-between">
+                <strong>Day 2 &mdash; April 8 (Wednesday)</strong>
+                <span class="badge bg-light text-dark">~4 hours</span>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-sunrise me-2"></i>Morning (2h)</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/vocabulary" class="text-decoration-none">Vocabulary: Food, Transport</a>
+                                <span class="badge bg-info">30 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/vocabulary" class="text-decoration-none">Vocabulary: Verbs, Adjectives, Daily Life</a>
+                                <span class="badge bg-info">45 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/vocabulary" class="text-decoration-none">Vocabulary quiz (all categories)</a>
+                                <span class="badge bg-warning text-dark">30 min</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-sunset me-2"></i>Afternoon (2h)</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/grammar" class="text-decoration-none">Grammar patterns 1-5 (copula, particles)</a>
+                                <span class="badge bg-warning text-dark">40 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/grammar" class="text-decoration-none">Grammar patterns 6-8 (location particles)</a>
+                                <span class="badge bg-warning text-dark">30 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Grammar mini quizzes review
+                                <span class="badge bg-secondary">20 min</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 3: Apr 9 (Thu) -->
+        <div class="card mb-4 shadow-sm schedule-day" data-date="2026-04-09" id="day-4-9">
+            <div class="card-header bg-warning text-dark d-flex justify-content-between">
+                <strong>Day 3 &mdash; April 9 (Thursday)</strong>
+                <span class="badge bg-dark text-white">~4 hours</span>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-sunrise me-2"></i>Morning (2h)</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/grammar" class="text-decoration-none">Grammar patterns 9-12 (tense, negation)</a>
+                                <span class="badge bg-warning text-dark">40 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/grammar" class="text-decoration-none">Grammar patterns 13-15 (want to, and, counters)</a>
+                                <span class="badge bg-warning text-dark">30 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                All grammar quizzes
+                                <span class="badge bg-secondary">30 min</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-sunset me-2"></i>Afternoon (2h)</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/culture" class="text-decoration-none">Culture topics 1-5 (symbols, holidays, etiquette, food, government)</a>
+                                <span class="badge bg-danger">60 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/culture" class="text-decoration-none">Culture quizzes for topics 1-5</a>
+                                <span class="badge bg-danger">30 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Quick review of weak areas
+                                <span class="badge bg-secondary">15 min</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 4: Apr 10 (Fri) -->
+        <div class="card mb-4 shadow-sm schedule-day" data-date="2026-04-10" id="day-4-10">
+            <div class="card-header bg-danger text-white d-flex justify-content-between">
+                <strong>Day 4 &mdash; April 10 (Friday)</strong>
+                <span class="badge bg-light text-dark">~5 hours</span>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-sunrise me-2"></i>Morning (2.5h)</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/culture" class="text-decoration-none">Culture topics 6-10 (geography, visa, living, education, history)</a>
+                                <span class="badge bg-danger">60 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/culture" class="text-decoration-none">All culture quizzes review</a>
+                                <span class="badge bg-danger">30 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/practice/1" class="text-decoration-none"><strong>Practice Test 1</strong> (timed, 50 min)</a>
+                                <span class="badge bg-primary">50 min</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-sunset me-2"></i>Afternoon (2.5h)</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Review Test 1 wrong answers
+                                <span class="badge bg-secondary">30 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <a href="/practice/2" class="text-decoration-none"><strong>Practice Test 2</strong> (timed, 50 min)</a>
+                                <span class="badge bg-primary">50 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Review Test 2 wrong answers + weak areas
+                                <span class="badge bg-secondary">30 min</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 5: Apr 11 (Sat) - Test Day -->
+        <div class="card mb-4 shadow-sm schedule-day" data-date="2026-04-11" id="day-4-11">
+            <div class="card-header bg-dark text-white d-flex justify-content-between">
+                <strong>Day 5 &mdash; April 11 (Saturday) - TEST DAY!</strong>
+                <span class="badge bg-warning text-dark">13:00 KST</span>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-sunrise me-2"></i>Morning</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Quick review: Hangul cards
+                                <span class="badge bg-success">15 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Quick review: Culture key terms
+                                <span class="badge bg-danger">15 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Quick review: Grammar formulas
+                                <span class="badge bg-warning text-dark">15 min</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Relax and eat lunch
+                                <span class="badge bg-secondary">Rest</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-clock me-2"></i>Afternoon</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><strong>12:00</strong> - Leave for Kyonggi University</li>
+                            <li class="list-group-item"><strong>12:30</strong> - Arrive, find your room</li>
+                            <li class="list-group-item"><strong>13:00</strong> - TEST BEGINS (50 minutes)</li>
+                            <li class="list-group-item"><strong>13:50</strong> - Submit your answers</li>
+                            <li class="list-group-item text-success fw-bold">Done! Results come later via socinet.go.kr</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Final Checklist -->
+    <div class="card shadow-sm mb-4 border-dark">
+        <div class="card-body">
+            <h5 class="card-title"><i class="bi bi-check2-square me-2"></i>Test Day Checklist</h5>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <h6>What to Bring</h6>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="ck1">
+                        <label class="form-check-label" for="ck1">Passport or ARC (외국인등록증)</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="ck2">
+                        <label class="form-check-label" for="ck2">Registration receipt (접수증)</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="ck3">
+                        <label class="form-check-label" for="ck3">Black/blue pen</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="ck4">
+                        <label class="form-check-label" for="ck4">Correction tape (optional)</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h6>Travel Plan</h6>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="ck5">
+                        <label class="form-check-label" for="ck5">Check route to 경기대학교 수원캠퍼스</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="ck6">
+                        <label class="form-check-label" for="ck6">Plan to arrive by 12:30</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="ck7">
+                        <label class="form-check-label" for="ck7">Charge phone & transport card</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="ck8">
+                        <label class="form-check-label" for="ck8">Eat lunch before going</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+    // Highlight today
+    const today = new Date();
+    const m = today.getMonth() + 1;
+    const d = today.getDate();
+    const key = '2026-0' + m + '-' + String(d).padStart(2, '0');
+
+    document.querySelectorAll('.schedule-day').forEach(function(card) {
+        const date = card.getAttribute('data-date');
+        if (date === key) {
+            card.classList.add('border-3', 'border-warning');
+            const header = card.querySelector('.card-header');
+            if (header) {
+                header.innerHTML += ' <span class="badge bg-warning text-dark ms-2">TODAY</span>';
+            }
+        }
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+{% block title %}Resources{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px;">
+
+    <h2 class="mb-4"><i class="bi bi-bookmarks me-2"></i>Resources / 자료</h2>
+
+    <!-- Official Sites -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="bi bi-building me-2"></i>Official Sites</h5>
+        </div>
+        <div class="card-body">
+            <div class="list-group list-group-flush">
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">KIIP Portal (사회통합정보망)</h6>
+                            <p class="mb-1 text-muted small">Official KIIP registration, class schedules, test results. This is where you register for the 사전평가 and track your KIIP progress.</p>
+                        </div>
+                        <a href="https://www.socinet.go.kr" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>socinet.go.kr
+                        </a>
+                    </div>
+                </div>
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">Korea Immigration Service (출입국관리사무소)</h6>
+                            <p class="mb-1 text-muted small">Visa information, immigration procedures, application forms. Check here for F-2-7 points requirements and visa extension info.</p>
+                        </div>
+                        <a href="https://www.immigration.go.kr" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>immigration.go.kr
+                        </a>
+                    </div>
+                </div>
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">Hi Korea (하이코리아)</h6>
+                            <p class="mb-1 text-muted small">Online appointment system for immigration office visits. Book appointments for visa extensions, status changes, and other immigration services.</p>
+                        </div>
+                        <a href="https://www.hikorea.go.kr" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>hikorea.go.kr
+                        </a>
+                    </div>
+                </div>
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">King Sejong Institute (세종학당)</h6>
+                            <p class="mb-1 text-muted small">Free online Korean language learning resources, textbooks, and courses from the official Korean language education institute.</p>
+                        </div>
+                        <a href="https://www.iksi.or.kr" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>iksi.or.kr
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- YouTube Channels -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0"><i class="bi bi-youtube me-2"></i>YouTube Channels for Korean Learning</h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6>Talk To Me In Korean (TTMIK)</h6>
+                            <p class="text-muted small mb-0">One of the best structured Korean learning channels. Free lessons from beginner to advanced. Great grammar explanations with English.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6>KoreanClass101</h6>
+                            <p class="text-muted small mb-0">Comprehensive Korean learning with audio/video lessons. Good for vocabulary building and listening practice.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6>Billy Go Korean</h6>
+                            <p class="text-muted small mb-0">Clear English explanations of Korean grammar. Very beginner-friendly and methodical approach.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6>Prof Yoon's Korean Language Class</h6>
+                            <p class="text-muted small mb-0">Korean professor teaching Korean basics. Good for understanding Hangul and fundamental grammar structures.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6>Korean Unnie</h6>
+                            <p class="text-muted small mb-0">Casual Korean learning with everyday expressions. Helpful for practical conversation and cultural context.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6>Belajar Bahasa Korea (Indonesian)</h6>
+                            <p class="text-muted small mb-0">Korean learning content in Indonesian. Search for "belajar bahasa Korea" on YouTube for multiple channels.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Apps -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0"><i class="bi bi-phone me-2"></i>Recommended Apps</h5>
+        </div>
+        <div class="card-body">
+            <div class="list-group list-group-flush">
+                <div class="list-group-item">
+                    <h6 class="mb-1">TOPIK ONE</h6>
+                    <p class="text-muted small mb-0">Free app with TOPIK-style practice questions. While KIIP 사전평가 is different from TOPIK, the vocabulary and grammar overlap significantly. Good for extra practice.</p>
+                </div>
+                <div class="list-group-item">
+                    <h6 class="mb-1">Sejong Korean Conversation (세종한국어 회화)</h6>
+                    <p class="text-muted small mb-0">Official app from the King Sejong Institute. Beginner Korean conversation practice with structured lessons.</p>
+                </div>
+                <div class="list-group-item">
+                    <h6 class="mb-1">Naver Dictionary (네이버 사전)</h6>
+                    <p class="text-muted small mb-0">Best Korean-English dictionary app. Also has Korean-Indonesian support. Essential for looking up words.</p>
+                </div>
+                <div class="list-group-item">
+                    <h6 class="mb-1">Papago</h6>
+                    <p class="text-muted small mb-0">Naver's translation app. Supports Korean-Indonesian translation. Useful for understanding sentences and checking grammar.</p>
+                </div>
+                <div class="list-group-item">
+                    <h6 class="mb-1">Memrise / Anki</h6>
+                    <p class="text-muted small mb-0">Flashcard apps with spaced repetition. Great for memorizing vocabulary efficiently. Search for "KIIP" or "Korean beginner" decks.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- F-2-7 Visa Information -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0"><i class="bi bi-passport me-2"></i>F-2-7 Visa Information</h5>
+        </div>
+        <div class="card-body">
+            <p>The <strong>F-2-7 (점수제 거주)</strong> is a points-based residency visa. You need <strong>80 points minimum</strong> from these categories:</p>
+            <div class="table-responsive">
+                <table class="table table-sm table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Category</th>
+                            <th>Max Points</th>
+                            <th>Key Items</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Income (소득)</td>
+                            <td>25 points</td>
+                            <td>Based on GNI (Gross National Income) ratio</td>
+                        </tr>
+                        <tr>
+                            <td>Education (학력)</td>
+                            <td>25 points</td>
+                            <td>Degree level (Korean or foreign university)</td>
+                        </tr>
+                        <tr>
+                            <td>Age (나이)</td>
+                            <td>25 points</td>
+                            <td>More points for younger applicants</td>
+                        </tr>
+                        <tr>
+                            <td>Korean Ability (한국어 능력)</td>
+                            <td>20 points</td>
+                            <td>TOPIK score or KIIP completion</td>
+                        </tr>
+                        <tr class="table-success">
+                            <td>Social Integration (사회통합프로그램)</td>
+                            <td>29 points</td>
+                            <td><strong>KIIP completion gives up to 29 points here!</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Volunteer, etc.</td>
+                            <td>Various</td>
+                            <td>Bonus points for volunteering, taxes, etc.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="alert alert-info mb-0">
+                <i class="bi bi-lightbulb me-2"></i>
+                <strong>Key insight:</strong> Completing KIIP (사회통합프로그램) can give up to <strong>29 points</strong> in social integration. Combined with Korean ability points, KIIP is one of the most efficient paths to F-2-7.
+            </div>
+        </div>
+    </div>
+
+    <!-- KIIP Registration Process -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0"><i class="bi bi-clipboard-data me-2"></i>KIIP Registration Process</h5>
+        </div>
+        <div class="card-body">
+            <ol class="mb-0">
+                <li class="mb-2">
+                    <strong>Create account at socinet.go.kr</strong>
+                    <p class="text-muted small mb-0">Register with your ARC number. You'll need your foreigner registration info.</p>
+                </li>
+                <li class="mb-2">
+                    <strong>Register for 사전평가 (Pre-Assessment)</strong>
+                    <p class="text-muted small mb-0">Sign up for the next available test date. Tests are held periodically at designated locations.</p>
+                </li>
+                <li class="mb-2">
+                    <strong>Take the 사전평가</strong>
+                    <p class="text-muted small mb-0">50 questions, 50 minutes. Score determines your starting level (0-4).</p>
+                </li>
+                <li class="mb-2">
+                    <strong>Enroll in classes at your assigned level</strong>
+                    <p class="text-muted small mb-0">Classes are free, held at designated education centers. Choose a schedule that works for you.</p>
+                </li>
+                <li class="mb-2">
+                    <strong>Complete levels through to Level 5</strong>
+                    <p class="text-muted small mb-0">Attend classes, pass intermediate tests, progress through levels.</p>
+                </li>
+                <li>
+                    <strong>Pass 종합평가 (Final Assessment)</strong>
+                    <p class="text-muted small mb-0">Final test after Level 5. Passing earns your KIIP completion certificate and social integration points.</p>
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Helpful Numbers -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="bi bi-telephone me-2"></i>Helpful Numbers</h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <h3 class="text-danger">112</h3>
+                            <p class="mb-0 small">Police Emergency</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <h3 class="text-danger">119</h3>
+                            <p class="mb-0 small">Fire / Ambulance</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <h3 class="text-primary">1345</h3>
+                            <p class="mb-0 small">Foreigner Helpline<br>(Immigration, multilingual)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

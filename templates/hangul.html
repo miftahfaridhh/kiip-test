@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+{% block title %}Hangul{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <h2 class="mb-3"><i class="bi bi-alphabet-uppercase me-2"></i>Hangul / 한글</h2>
+
+    <!-- Tabs -->
+    <ul class="nav nav-pills mb-4 flex-nowrap overflow-auto" id="hangulTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-consonants" data-bs-toggle="pill" data-bs-target="#pane-consonants" type="button">Consonants (자음)</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-vowels" data-bs-toggle="pill" data-bs-target="#pane-vowels" type="button">Vowels (모음)</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-batchim" data-bs-toggle="pill" data-bs-target="#pane-batchim" type="button">받침</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-syllable" data-bs-toggle="pill" data-bs-target="#pane-syllable" type="button">Syllable Blocks</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-practice" data-bs-toggle="pill" data-bs-target="#pane-practice" type="button">Practice</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="hangulTabContent">
+
+        <!-- Consonants Tab -->
+        <div class="tab-pane fade show active" id="pane-consonants" role="tabpanel">
+            <h5 class="mb-3">Basic Consonants (기본 자음) - 14</h5>
+            <div class="row g-3 mb-4">
+                {% for c in basic_consonants %}
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                    <div class="card h-100 text-center hangul-card shadow-sm">
+                        <div class="card-body p-2">
+                            <div class="display-3 fw-bold text-primary">{{ c.char }}</div>
+                            <div class="fw-bold">{{ c.name }}</div>
+                            <div class="text-muted small">{{ c.romanization }}</div>
+                            <hr class="my-1">
+                            <div class="small text-success">{{ c.indonesian }}</div>
+                            <div class="small mt-1">
+                                <span class="badge bg-light text-dark">{{ c.example_word }}</span>
+                                <br><span class="text-muted" style="font-size: 0.75rem;">{{ c.example_meaning }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <h5 class="mb-3">Double Consonants (쌍자음) - 5</h5>
+            <div class="row g-3">
+                {% for c in double_consonants %}
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                    <div class="card h-100 text-center hangul-card shadow-sm border-warning">
+                        <div class="card-body p-2">
+                            <div class="display-3 fw-bold text-warning">{{ c.char }}</div>
+                            <div class="fw-bold">{{ c.name }}</div>
+                            <div class="text-muted small">{{ c.romanization }}</div>
+                            <hr class="my-1">
+                            <div class="small text-success">{{ c.indonesian }}</div>
+                            <div class="small mt-1">
+                                <span class="badge bg-light text-dark">{{ c.example_word }}</span>
+                                <br><span class="text-muted" style="font-size: 0.75rem;">{{ c.example_meaning }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Vowels Tab -->
+        <div class="tab-pane fade" id="pane-vowels" role="tabpanel">
+            <h5 class="mb-3">Basic Vowels (기본 모음) - 10</h5>
+            <div class="row g-3 mb-4">
+                {% for v in basic_vowels %}
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                    <div class="card h-100 text-center hangul-card shadow-sm">
+                        <div class="card-body p-2">
+                            <div class="display-3 fw-bold text-info">{{ v.char }}</div>
+                            <div class="fw-bold">{{ v.name }}</div>
+                            <div class="text-muted small">{{ v.romanization }}</div>
+                            <hr class="my-1">
+                            <div class="small text-success">{{ v.indonesian }}</div>
+                            <div class="small mt-1">
+                                <span class="badge bg-light text-dark">{{ v.example_word }}</span>
+                                <br><span class="text-muted" style="font-size: 0.75rem;">{{ v.example_meaning }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <h5 class="mb-3">Compound Vowels (복합 모음) - 11</h5>
+            <div class="row g-3">
+                {% for v in compound_vowels %}
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                    <div class="card h-100 text-center hangul-card shadow-sm border-info">
+                        <div class="card-body p-2">
+                            <div class="display-3 fw-bold" style="color: #6f42c1;">{{ v.char }}</div>
+                            <div class="fw-bold">{{ v.name }}</div>
+                            <div class="text-muted small">{{ v.romanization }}</div>
+                            <hr class="my-1">
+                            <div class="small text-success">{{ v.indonesian }}</div>
+                            <div class="small mt-1">
+                                <span class="badge bg-light text-dark">{{ v.example_word }}</span>
+                                <br><span class="text-muted" style="font-size: 0.75rem;">{{ v.example_meaning }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Batchim Tab -->
+        <div class="tab-pane fade" id="pane-batchim" role="tabpanel">
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>{{ batchim.explanation }}
+            </div>
+
+            <h5 class="mb-3">7 Representative 받침 Sounds</h5>
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Sound</th>
+                            <th>Letters Pronounced This Way</th>
+                            <th>Examples</th>
+                            <th>Indonesian Equivalent</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in batchim.seven_sounds %}
+                        <tr>
+                            <td class="fw-bold fs-5 text-center">{{ s.sound }}</td>
+                            <td>{{ s.letters }}</td>
+                            <td>{{ s.example }}</td>
+                            <td class="text-success small">{{ s.indonesian }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <h5 class="mb-3">Double 받침 (겹받침)</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>Double 받침</th>
+                            <th>Pronounced As</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for d in batchim.double_batchim %}
+                        <tr>
+                            <td class="fw-bold fs-5 text-center">{{ d.batchim }}</td>
+                            <td class="text-center fs-5">{{ d.pronounced }}</td>
+                            <td>{{ d.example }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Syllable Blocks Tab -->
+        <div class="tab-pane fade" id="pane-syllable" role="tabpanel">
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>{{ syllable_blocks.explanation }}
+            </div>
+
+            <div class="row g-3 mb-4">
+                {% for p in syllable_blocks.patterns %}
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h6 class="card-title text-primary">{{ p.type }}</h6>
+                            <p class="text-muted mb-2">{{ p.description }}</p>
+                            <p class="small mb-1"><strong>Layout:</strong> {{ p.layout }}</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                {% for ex in p.examples %}
+                                <span class="badge bg-light text-dark border fs-6">{{ ex }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <h5 class="mb-3">Key Tips</h5>
+            <ul class="list-group">
+                {% for tip in syllable_blocks.tips %}
+                <li class="list-group-item">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i>{{ tip }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Practice Tab -->
+        <div class="tab-pane fade" id="pane-practice" role="tabpanel">
+            <div class="text-center py-4">
+                <h5>Hangul Practice Quiz</h5>
+                <p class="text-muted">Test your knowledge of consonants, vowels, and batchim.</p>
+                <button class="btn btn-primary btn-lg" id="startHangulQuiz">
+                    <i class="bi bi-play-fill me-2"></i>Start Quiz
+                </button>
+            </div>
+            <div id="hangul-quiz-area"></div>
+            <div id="hangul-quiz-result" class="mt-3"></div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+    const consonants = {{ basic_consonants | tojson }};
+    const doubleConsonants = {{ double_consonants | tojson }};
+    const vowels = {{ basic_vowels | tojson }};
+    const compoundVowels = {{ compound_vowels | tojson }};
+
+    const allChars = [].concat(consonants, doubleConsonants, vowels, compoundVowels);
+
+    document.getElementById('startHangulQuiz').addEventListener('click', function() {
+        startQuiz();
+    });
+
+    function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function startQuiz() {
+        const questions = shuffle(allChars).slice(0, 10);
+        let currentQ = 0;
+        let score = 0;
+        const area = document.getElementById('hangul-quiz-area');
+        const result = document.getElementById('hangul-quiz-result');
+        result.innerHTML = '';
+
+        function showQuestion() {
+            if (currentQ >= questions.length) {
+                area.innerHTML = '';
+                const pct = Math.round((score / questions.length) * 100);
+                result.innerHTML = '<div class="alert alert-' + (pct >= 70 ? 'success' : 'warning') + ' text-center">' +
+                    '<h4>Quiz Complete!</h4>' +
+                    '<p class="display-6 fw-bold">' + score + ' / ' + questions.length + ' (' + pct + '%)</p>' +
+                    '<button class="btn btn-primary mt-2" onclick="document.getElementById(\'startHangulQuiz\').click()">Try Again</button>' +
+                    '</div>';
+                // Save progress
+                const prev = parseInt(localStorage.getItem('kiip-progress-hangul') || '0');
+                if (pct > prev) localStorage.setItem('kiip-progress-hangul', String(pct));
+                return;
+            }
+
+            const q = questions[currentQ];
+            // Generate wrong options
+            const others = shuffle(allChars.filter(c => c.char !== q.char)).slice(0, 3);
+            const options = shuffle([q].concat(others));
+
+            area.innerHTML = '<div class="card shadow-sm"><div class="card-body text-center">' +
+                '<p class="text-muted mb-1">Question ' + (currentQ + 1) + ' / ' + questions.length + '</p>' +
+                '<div class="display-1 fw-bold my-3">' + q.char + '</div>' +
+                '<p class="fw-bold">What is the name of this character?</p>' +
+                '<div class="row g-2 justify-content-center">' +
+                options.map(function(o, i) {
+                    return '<div class="col-6"><button class="btn btn-outline-primary w-100 quiz-opt" data-correct="' + (o.char === q.char ? '1' : '0') + '">' + o.name + ' (' + o.romanization + ')</button></div>';
+                }).join('') +
+                '</div></div></div>';
+
+            area.querySelectorAll('.quiz-opt').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const correct = this.getAttribute('data-correct') === '1';
+                    area.querySelectorAll('.quiz-opt').forEach(function(b) {
+                        b.disabled = true;
+                        if (b.getAttribute('data-correct') === '1') b.classList.add('btn-success');
+                        else b.classList.add('btn-outline-secondary');
+                    });
+                    if (correct) {
+                        this.classList.remove('btn-outline-primary');
+                        this.classList.add('btn-success');
+                        score++;
+                    } else {
+                        this.classList.remove('btn-outline-primary');
+                        this.classList.add('btn-danger');
+                    }
+                    currentQ++;
+                    setTimeout(showQuestion, 1000);
+                });
+            });
+        }
+
+        showQuestion();
+    }
+})();
+</script>
+{% endblock %}
